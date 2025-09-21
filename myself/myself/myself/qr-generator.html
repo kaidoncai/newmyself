@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站分享二维码生成器</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="url"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input[type="url"]:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .qr-result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .qr-code {
+            margin: 20px 0;
+        }
+
+        .qr-code img {
+            max-width: 200px;
+            border: 5px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .share-links {
+            margin-top: 20px;
+        }
+
+        .share-link {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .share-link:hover {
+            background: #218838;
+        }
+
+        .url-display {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        .example-urls {
+            margin-top: 20px;
+            text-align: left;
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .example-urls h4 {
+            margin-top: 0;
+            color: #856404;
+        }
+
+        .example-urls p {
+            margin: 5px 0;
+            color: #856404;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 网站分享二维码生成器</h1>
+
+        <div class="input-group">
+            <label for="websiteUrl">请输入您的网站链接：</label>
+            <input type="url" id="websiteUrl" placeholder="https://your-website.netlify.app" />
+        </div>
+
+        <button class="generate-btn" onclick="generateQRCode()">生成二维码</button>
+
+        <div class="example-urls">
+            <h4>💡 部署后的网址示例：</h4>
+            <p>• Netlify: https://peaceful-pascal-123456.netlify.app</p>
+            <p>• 自定义: https://cai-qidong-design.netlify.app</p>
+            <p>• GitHub Pages: https://username.github.io/repo-name</p>
+        </div>
+
+        <div id="qrResult" class="qr-result" style="display: none;">
+            <h3>📱 微信扫码访问</h3>
+            <div class="qr-code" id="qrCode"></div>
+            <div class="url-display" id="urlDisplay"></div>
+
+            <div class="share-links">
+                <a href="#" id="wechatShare" class="share-link">📋 复制链接</a>
+                <a href="#" id="downloadQR" class="share-link" download="website-qr.png">💾 下载二维码</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        function generateQRCode() {
+            const url = document.getElementById('websiteUrl').value;
+
+            if (!url) {
+                alert('请输入网站链接');
+                return;
+            }
+
+            if (!isValidUrl(url)) {
+                alert('请输入有效的网站链接（以 http:// 或 https:// 开头）');
+                return;
+            }
+
+            // 显示结果区域
+            document.getElementById('qrResult').style.display = 'block';
+
+            // 生成二维码
+            const qrCodeElement = document.getElementById('qrCode');
+            qrCodeElement.innerHTML = '';
+
+            QRCode.toCanvas(qrCodeElement, url, {
+                width: 200,
+                height: 200,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            }, function (error) {
+                if (error) {
+                    console.error(error);
+                    alert('二维码生成失败，请检查网址');
+                } else {
+                    console.log('二维码生成成功！');
+
+                    // 显示URL
+                    document.getElementById('urlDisplay').textContent = url;
+
+                    // 设置下载链接
+                    const canvas = qrCodeElement.querySelector('canvas');
+                    const downloadLink = document.getElementById('downloadQR');
+                    downloadLink.href = canvas.toDataURL('image/png');
+
+                    // 设置复制链接
+                    document.getElementById('wechatShare').onclick = function() {
+                        copyToClipboard(url);
+                    };
+                }
+            });
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return string.startsWith('http://') || string.startsWith('https://');
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('链接已复制到剪贴板！');
+            }, function(err) {
+                console.error('复制失败: ', err);
+                // 备用方法
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('链接已复制到剪贴板！');
+            });
+        }
+
+        // 页面加载时的示例
+        window.onload = function() {
+            // 如果有URL参数，自动填入
+            const urlParams = new URLSearchParams(window.location.search);
+            const siteUrl = urlParams.get('url');
+            if (siteUrl) {
+                document.getElementById('websiteUrl').value = siteUrl;
+                generateQRCode();
+            }
+        };
+    </script>
+</body>
+</html>

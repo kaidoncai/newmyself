@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟空间建模助手 - 蔡启东</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-tools.css">
+    <link rel="stylesheet" href="dialog-styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="index.html">蔡启东</a></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#about">个人简介</a></li>
+                    <li><a href="index.html#lighting">灯光设计</a></li>
+                    <li><a href="index.html#cultural-tourism">文旅项目</a></li>
+                    <li><a href="index.html#ai-design">AI设计</a></li>
+                    <li><a href="index.html#contact">联系方式</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 工具标题区域 -->
+        <section class="tool-hero">
+            <div class="container">
+                <h1>虚拟空间建模助手</h1>
+                <p class="tool-description">利用AI技术快速生成3D空间模型，支持实时渲染和交互式设计调整，大幅提升设计工作效率。</p>
+                <div class="tool-features">
+                    <span class="feature-tag">3D建模</span>
+                    <span class="feature-tag">实时渲染</span>
+                    <span class="feature-tag">交互设计</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要功能区域 -->
+        <section class="tool-main">
+            <div class="container">
+                <div class="tool-interface">
+                    <!-- 参数输入面板 -->
+                    <div class="input-panel">
+                        <h3>建模参数</h3>
+
+                        <div class="parameter-group">
+                            <h4>空间基础设置</h4>
+                            <div class="input-row">
+                                <label for="modelLength">长度 (米)</label>
+                                <input type="number" id="modelLength" value="10" min="1" max="100">
+                            </div>
+                            <div class="input-row">
+                                <label for="modelWidth">宽度 (米)</label>
+                                <input type="number" id="modelWidth" value="8" min="1" max="100">
+                            </div>
+                            <div class="input-row">
+                                <label for="modelHeight">高度 (米)</label>
+                                <input type="number" id="modelHeight" value="3.5" min="2" max="15">
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>建筑类型</h4>
+                            <select id="buildingType">
+                                <option value="residential">住宅建筑</option>
+                                <option value="office">办公建筑</option>
+                                <option value="retail">商业建筑</option>
+                                <option value="hospitality">酒店建筑</option>
+                                <option value="cultural">文化建筑</option>
+                                <option value="industrial">工业建筑</option>
+                            </select>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>空间功能</h4>
+                            <div class="function-grid">
+                                <label><input type="checkbox" value="entrance"> 入口大厅</label>
+                                <label><input type="checkbox" value="meeting"> 会议空间</label>
+                                <label><input type="checkbox" value="work"> 工作区域</label>
+                                <label><input type="checkbox" value="rest"> 休息区域</label>
+                                <label><input type="checkbox" value="storage"> 储藏空间</label>
+                                <label><input type="checkbox" value="display"> 展示区域</label>
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>设计约束</h4>
+                            <div class="input-row">
+                                <label for="doorCount">门的数量</label>
+                                <input type="number" id="doorCount" value="2" min="1" max="10">
+                            </div>
+                            <div class="input-row">
+                                <label for="windowCount">窗户数量</label>
+                                <input type="number" id="windowCount" value="4" min="0" max="20">
+                            </div>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="needStairs"> 需要楼梯</label>
+                                <label><input type="checkbox" id="needElevator"> 需要电梯</label>
+                                <label><input type="checkbox" id="accessibleDesign"> 无障碍设计</label>
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>渲染质量</h4>
+                            <select id="renderQuality">
+                                <option value="draft">草图模式</option>
+                                <option value="standard">标准质量</option>
+                                <option value="high">高质量</option>
+                                <option value="ultra">超高质量</option>
+                            </select>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateModelWithModules()">生成3D模型</button>
+                    </div>
+
+                    <!-- 结果显示面板 -->
+                    <div class="output-panel">
+                        <h3>3D空间预览</h3>
+                        <div id="modelResults" class="results-container">
+                            <div class="model-viewer">
+                                <div class="viewport-placeholder">
+                                    <div class="placeholder-content">
+                                        <div class="placeholder-icon">🏗️</div>
+                                        <p>3D模型将在此显示</p>
+                                        <small>请设置参数并生成模型</small>
+                                    </div>
+                                </div>
+                                <div class="viewer-controls">
+                                    <button class="control-btn" onclick="rotateView('left')">↺</button>
+                                    <button class="control-btn" onclick="zoomView('in')">🔍+</button>
+                                    <button class="control-btn" onclick="zoomView('out')">🔍-</button>
+                                    <button class="control-btn" onclick="rotateView('right')">↻</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能模块 -->
+        <section class="feature-modules">
+            <div class="container">
+                <h2>功能模块</h2>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <h4>智能空间布局</h4>
+                        <p>基于功能需求和人体工程学，AI自动生成最优空间布局方案</p>
+                        <ul>
+                            <li>流线分析算法</li>
+                            <li>功能区域划分</li>
+                            <li>采光通风优化</li>
+                            <li>人体工程学检测</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>实时渲染引擎</h4>
+                        <p>基于WebGL技术的实时3D渲染，支持材质、光影的即时预览</p>
+                        <ul>
+                            <li>物理基渲染(PBR)</li>
+                            <li>动态光影计算</li>
+                            <li>材质库管理</li>
+                            <li>环境反射模拟</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>交互式设计</h4>
+                        <p>支持拖拽、缩放、旋转等交互操作，实时调整设计方案</p>
+                        <ul>
+                            <li>元素拖拽编辑</li>
+                            <li>尺寸实时调整</li>
+                            <li>材质快速切换</li>
+                            <li>视角自由控制</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>协作共享平台</h4>
+                        <p>支持多人在线协作，实时同步设计修改，便于团队协作</p>
+                        <ul>
+                            <li>实时协作编辑</li>
+                            <li>版本控制管理</li>
+                            <li>评论反馈系统</li>
+                            <li>设计方案分享</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 建模工具箱 -->
+        <section class="modeling-tools">
+            <div class="container">
+                <h2>建模工具箱</h2>
+                <div class="tools-grid">
+                    <div class="tool-category">
+                        <h4>几何工具</h4>
+                        <div class="tool-buttons">
+                            <button class="tool-btn" onclick="addPrimitiveWithModule('cube')">立方体</button>
+                            <button class="tool-btn" onclick="addPrimitiveWithModule('sphere')">球体</button>
+                            <button class="tool-btn" onclick="addPrimitiveWithModule('cylinder')">圆柱</button>
+                            <button class="tool-btn" onclick="addPrimitiveWithModule('plane')">平面</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h4>建筑元素</h4>
+                        <div class="tool-buttons">
+                            <button class="tool-btn" onclick="addElementWithModule('wall')">墙体</button>
+                            <button class="tool-btn" onclick="addElementWithModule('door')">门</button>
+                            <button class="tool-btn" onclick="addElementWithModule('window')">窗户</button>
+                            <button class="tool-btn" onclick="addElementWithModule('stairs')">楼梯</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h4>家具物品</h4>
+                        <div class="tool-buttons">
+                            <button class="tool-btn" onclick="addFurnitureWithModule('desk')">桌子</button>
+                            <button class="tool-btn" onclick="addFurnitureWithModule('chair')">椅子</button>
+                            <button class="tool-btn" onclick="addFurnitureWithModule('sofa')">沙发</button>
+                            <button class="tool-btn" onclick="addFurnitureWithModule('cabinet')">柜子</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h4>编辑操作</h4>
+                        <div class="tool-buttons">
+                            <button class="tool-btn" onclick="editOperationWithModule('extrude')">拉伸</button>
+                            <button class="tool-btn" onclick="editOperationWithModule('boolean')">布尔运算</button>
+                            <button class="tool-btn" onclick="editOperationWithModule('mirror')">镜像</button>
+                            <button class="tool-btn" onclick="editOperationWithModule('array')">阵列</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 蔡启东 AI设计工具. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 核心功能模块 -->
+    <script src="3d-modeling-module.js"></script>
+    <script src="realtime-rendering-module.js"></script>
+    <script src="interactive-design-module.js"></script>
+    <script src="model-generator-module.js"></script>
+
+    <!-- 主应用和扩展模块 -->
+    <script src="virtual-space-modeler.js"></script>
+    <script src="model-export-module.js"></script>
+    <script src="floor-plan-generator.js"></script>
+    <script src="layout-optimizer.js"></script>
+    <script src="vr-preview-module.js"></script>
+</body>
+</html>

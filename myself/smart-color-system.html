@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能色彩搭配系统 - 蔡启东</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-tools.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="index.html">蔡启东</a></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#about">个人简介</a></li>
+                    <li><a href="index.html#lighting">灯光设计</a></li>
+                    <li><a href="index.html#cultural-tourism">文旅项目</a></li>
+                    <li><a href="index.html#ai-design">AI设计</a></li>
+                    <li><a href="index.html#contact">联系方式</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 工具标题区域 -->
+        <section class="tool-hero">
+            <div class="container">
+                <h1>智能色彩搭配系统</h1>
+                <p class="tool-description">运用深度学习技术分析色彩心理学，为不同场景推荐最佳色彩方案，提升空间氛围营造效果。</p>
+                <div class="tool-features">
+                    <span class="feature-tag">情感分析</span>
+                    <span class="feature-tag">场景适配</span>
+                    <span class="feature-tag">风格匹配</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要功能区域 -->
+        <section class="tool-main">
+            <div class="container">
+                <div class="tool-interface">
+                    <!-- 参数输入面板 -->
+                    <div class="input-panel">
+                        <h3>场景设置</h3>
+
+                        <div class="parameter-group">
+                            <h4>空间类型</h4>
+                            <select id="spaceCategory">
+                                <option value="residential">住宅空间</option>
+                                <option value="commercial">商业空间</option>
+                                <option value="office">办公空间</option>
+                                <option value="hospitality">酒店会所</option>
+                                <option value="retail">零售空间</option>
+                                <option value="cultural">文化场所</option>
+                            </select>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>情感目标</h4>
+                            <div class="emotion-grid">
+                                <button class="emotion-btn" data-emotion="calm">平静舒缓</button>
+                                <button class="emotion-btn" data-emotion="energetic">活力充沛</button>
+                                <button class="emotion-btn" data-emotion="luxury">奢华高雅</button>
+                                <button class="emotion-btn" data-emotion="warm">温馨亲切</button>
+                                <button class="emotion-btn" data-emotion="professional">专业严谨</button>
+                                <button class="emotion-btn" data-emotion="creative">创意激发</button>
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>设计风格</h4>
+                            <select id="designStyle">
+                                <option value="modern">现代简约</option>
+                                <option value="classical">古典优雅</option>
+                                <option value="industrial">工业风</option>
+                                <option value="scandinavian">北欧风</option>
+                                <option value="chinese">中式传统</option>
+                                <option value="mediterranean">地中海</option>
+                                <option value="minimalist">极简主义</option>
+                            </select>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>基础色彩偏好</h4>
+                            <div class="color-preference">
+                                <div class="color-slider">
+                                    <label>色温偏好</label>
+                                    <input type="range" id="colorTemp" min="1" max="10" value="5">
+                                    <div class="slider-labels">
+                                        <span>冷色调</span>
+                                        <span>暖色调</span>
+                                    </div>
+                                </div>
+                                <div class="color-slider">
+                                    <label>饱和度偏好</label>
+                                    <input type="range" id="saturation" min="1" max="10" value="5">
+                                    <div class="slider-labels">
+                                        <span>低饱和</span>
+                                        <span>高饱和</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateColorScheme()">生成色彩方案</button>
+                    </div>
+
+                    <!-- 结果显示面板 -->
+                    <div class="output-panel">
+                        <h3>色彩方案</h3>
+                        <div id="colorResults" class="results-container">
+                            <div class="result-placeholder">
+                                <p>请设置参数并点击"生成色彩方案"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能模块 -->
+        <section class="feature-modules">
+            <div class="container">
+                <h2>功能模块</h2>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <h4>情感色彩分析</h4>
+                        <p>基于色彩心理学理论，分析色彩对人类情感的影响</p>
+                        <ul>
+                            <li>色彩情感映射数据库</li>
+                            <li>心理效应量化分析</li>
+                            <li>文化背景适配</li>
+                            <li>个性化情感偏好</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>场景智能适配</h4>
+                        <p>根据具体使用场景，智能推荐最适合的色彩搭配方案</p>
+                        <ul>
+                            <li>功能需求分析</li>
+                            <li>照明环境考量</li>
+                            <li>用户群体特征</li>
+                            <li>时间变化适应</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>风格配色引擎</h4>
+                        <p>整合各种设计风格的配色法则，确保色彩方案的风格统一</p>
+                        <ul>
+                            <li>风格色彩数据库</li>
+                            <li>经典配色模板</li>
+                            <li>流行趋势分析</li>
+                            <li>个性化定制</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>配色和谐算法</h4>
+                        <p>运用色彩理论算法，确保生成的配色方案和谐美观</p>
+                        <ul>
+                            <li>色相环理论应用</li>
+                            <li>对比度计算</li>
+                            <li>色彩平衡分析</li>
+                            <li>视觉舒适度评估</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 色彩知识库 -->
+        <section class="color-knowledge">
+            <div class="container">
+                <h2>色彩知识库</h2>
+                <div class="knowledge-grid">
+                    <div class="knowledge-card">
+                        <h4>色彩心理效应</h4>
+                        <div class="color-psychology">
+                            <div class="psych-item">
+                                <div class="color-sample red"></div>
+                                <div class="psych-info">
+                                    <h5>红色系</h5>
+                                    <p>激情、能量、警觉。适用于需要活力和注意力的空间。</p>
+                                </div>
+                            </div>
+                            <div class="psych-item">
+                                <div class="color-sample blue"></div>
+                                <div class="psych-info">
+                                    <h5>蓝色系</h5>
+                                    <p>平静、专业、信任。适用于办公和医疗空间。</p>
+                                </div>
+                            </div>
+                            <div class="psych-item">
+                                <div class="color-sample green"></div>
+                                <div class="psych-info">
+                                    <h5>绿色系</h5>
+                                    <p>自然、平衡、治愈。适用于休息和康复空间。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 蔡启东 AI设计工具. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="smart-color-system.js"></script>
+</body>
+</html>

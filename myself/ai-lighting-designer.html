@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI灯光设计生成器 - 蔡启东</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-tools.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="index.html">蔡启东</a></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#about">个人简介</a></li>
+                    <li><a href="index.html#lighting">灯光设计</a></li>
+                    <li><a href="index.html#cultural-tourism">文旅项目</a></li>
+                    <li><a href="index.html#ai-design">AI设计</a></li>
+                    <li><a href="index.html#contact">联系方式</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 工具标题区域 -->
+        <section class="tool-hero">
+            <div class="container">
+                <h1>AI灯光设计生成器</h1>
+                <p class="tool-description">基于机器学习算法，自动生成最优照明方案。输入空间参数和设计需求，AI系统可快速生成多种照明布局选项。</p>
+                <div class="tool-features">
+                    <span class="feature-tag">自动布光计算</span>
+                    <span class="feature-tag">能耗优化</span>
+                    <span class="feature-tag">效果预览</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要功能区域 -->
+        <section class="tool-main">
+            <div class="container">
+                <div class="tool-interface">
+                    <!-- 参数输入面板 -->
+                    <div class="input-panel">
+                        <h3>空间参数设置</h3>
+                        <div class="parameter-group">
+                            <h4>基础参数</h4>
+                            <div class="input-row">
+                                <label for="roomLength">房间长度 (米)</label>
+                                <input type="number" id="roomLength" value="8" min="1" max="50">
+                            </div>
+                            <div class="input-row">
+                                <label for="roomWidth">房间宽度 (米)</label>
+                                <input type="number" id="roomWidth" value="6" min="1" max="50">
+                            </div>
+                            <div class="input-row">
+                                <label for="roomHeight">房间高度 (米)</label>
+                                <input type="number" id="roomHeight" value="3" min="2" max="10">
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>空间类型</h4>
+                            <select id="spaceType">
+                                <option value="office">办公室</option>
+                                <option value="home">家居客厅</option>
+                                <option value="restaurant">餐厅</option>
+                                <option value="retail">零售商店</option>
+                                <option value="gallery">展览空间</option>
+                                <option value="hotel">酒店大堂</option>
+                            </select>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>照明需求</h4>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" checked> 基础照明</label>
+                                <label><input type="checkbox"> 重点照明</label>
+                                <label><input type="checkbox"> 装饰照明</label>
+                                <label><input type="checkbox"> 智能调光</label>
+                            </div>
+                        </div>
+
+                        <div class="parameter-group">
+                            <h4>能耗要求</h4>
+                            <select id="energyLevel">
+                                <option value="eco">节能优先</option>
+                                <option value="balanced">平衡模式</option>
+                                <option value="performance">效果优先</option>
+                            </select>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateLighting()">生成灯光方案</button>
+                    </div>
+
+                    <!-- 结果显示面板 -->
+                    <div class="output-panel">
+                        <h3>生成结果</h3>
+                        <div id="lightingResults" class="results-container">
+                            <div class="result-placeholder">
+                                <p>请设置参数并点击"生成灯光方案"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能模块 -->
+        <section class="feature-modules">
+            <div class="container">
+                <h2>功能模块</h2>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <h4>自动布光计算</h4>
+                        <p>基于空间尺寸和使用需求，AI算法自动计算最优灯具位置和数量</p>
+                        <ul>
+                            <li>光照均匀度分析</li>
+                            <li>阴影区域识别</li>
+                            <li>照度标准匹配</li>
+                            <li>灯具间距优化</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>能耗优化系统</h4>
+                        <p>通过智能算法优化灯具选型和布局，实现节能与效果的平衡</p>
+                        <ul>
+                            <li>LED灯具推荐</li>
+                            <li>功率密度计算</li>
+                            <li>年耗电量预估</li>
+                            <li>投资回报分析</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>3D效果预览</h4>
+                        <p>实时生成三维空间照明效果图，直观展示设计方案</p>
+                        <ul>
+                            <li>实时渲染引擎</li>
+                            <li>多角度查看</li>
+                            <li>光影效果模拟</li>
+                            <li>材质反射计算</li>
+                        </ul>
+                    </div>
+
+                    <div class="module-card">
+                        <h4>智能控制集成</h4>
+                        <p>支持智能照明控制系统集成，实现场景化照明管理</p>
+                        <ul>
+                            <li>场景模式设计</li>
+                            <li>传感器配置</li>
+                            <li>时间程序设置</li>
+                            <li>远程控制方案</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 蔡启东 AI设计工具. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="ai-lighting-designer.js"></script>
+</body>
+</html>
